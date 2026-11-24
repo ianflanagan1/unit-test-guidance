@@ -1,0 +1,10 @@
+# The strict setup languages/php.md assumes. Paths are given per call, since every implementation
+# of a unit declares the same function and each has to be analysed alone.
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+
+parameters:
+    level: max
+    checkBenevolentUnionTypes: true

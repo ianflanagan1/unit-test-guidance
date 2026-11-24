@@ -1,0 +1,40 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: Install the PHP dependencies
+    cmds:
+      - composer install
+
+  validate:
+    desc: Check every implementation passes PHPStan and every wrong one fails a probe
+    cmds:
+      - sh tools/validate.sh
+
+  score:
+    desc: 'Score a test file against one unit: task score -- <unit> <test file>'
+    cmds:
+      - sh tools/score.sh {{.CLI_ARGS}}
+
+  check:
+    desc: Run every check, failing on any problem
+    cmds:
+      - task: lint
+      - task: validate
+
+  lint:
+    desc: PHPStan the tools and support code, and ShellCheck the scripts
+    cmds:
+      - vendor/bin/phpstan analyse --no-progress tools support
+      - shellcheck tools/*.sh
+
+  lint-file:
+    desc: Lint the files given after --
+    cmds:
+      - |
+        php_files=$(for f in {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}; do case $f in *.php) echo "$f" ;; esac; done)
+        sh_files=$(for f in {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}; do case $f in *.sh) echo "$f" ;; esac; done)
+        status=0
+        [ -z "$php_files" ] || vendor/bin/phpstan analyse --no-progress $php_files || status=1
+        [ -z "$sh_files" ] || shellcheck $sh_files || status=1
+        exit "$status"

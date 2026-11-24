@@ -21,7 +21,8 @@
           version = "0.1.0";
           src = nixpkgs.lib.fileset.toSource {
             root = ./.;
-            fileset = nixpkgs.lib.fileset.fileFilter (file: file.hasExt "md") ./.;
+            # The evals measure the guidance and aren't part of it.
+            fileset = nixpkgs.lib.fileset.difference (nixpkgs.lib.fileset.fileFilter (file: file.hasExt "md") ./.) ./evals;
           };
           dontBuild = true;
           installPhase = ''

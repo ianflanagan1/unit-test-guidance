@@ -1,0 +1,23 @@
+{
+    "name": "ianflanagan1/unit-test-guidance-evals",
+    "description": "Measures how well tests written with the unit test guidance kill wrong implementations",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Evals\\Units\\": "support/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
