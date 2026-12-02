@@ -2,9 +2,10 @@ version: '3'
 
 tasks:
   setup:
-    desc: Install the PHP dependencies
+    desc: Install the PHP dependencies and let direnv load the devbox environment
     cmds:
       - composer install
+      - if command -v devbox >/dev/null && command -v direnv >/dev/null; then direnv allow; fi
 
   validate:
     desc: Check every implementation passes PHPStan and every wrong one fails a probe
