@@ -28,14 +28,3 @@ tasks:
     cmds:
       - vendor/bin/phpstan analyse --no-progress tools support
       - shellcheck tools/*.sh
-
-  lint-file:
-    desc: Lint the files given after --
-    cmds:
-      - |
-        php_files=$(for f in {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}; do case $f in *.php) echo "$f" ;; esac; done)
-        sh_files=$(for f in {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}; do case $f in *.sh) echo "$f" ;; esac; done)
-        status=0
-        [ -z "$php_files" ] || vendor/bin/phpstan analyse --no-progress $php_files || status=1
-        [ -z "$sh_files" ] || shellcheck $sh_files || status=1
-        exit "$status"
