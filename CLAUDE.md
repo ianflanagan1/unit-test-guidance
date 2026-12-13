@@ -16,6 +16,6 @@ Run each as `devbox run -- task <name>`:
 
 `evals/` is a project of its own, with its own `Taskfile.yml` and `devbox.json`; these tasks leave it alone, since its runs call a model. See `evals/README.md`.
 
-Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/agent-worktrees/README.md`), configured by `.agent-worktrees.toml`. A slot is at `~/agent-worktrees/claude/unit-test-guidance/slot-NN`, so a path to anything outside the repository must not be relative.
+Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.agent-worktrees.toml`. A slot is at `~/agent-worktrees/claude/unit-test-guidance/slot-NN`, so a path to anything outside the repository must not be relative.
 
-@~/projects/agent-worktrees/AGENT.md
+@~/projects/go/agent-worktrees/AGENT.md
